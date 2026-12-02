@@ -76,24 +76,26 @@ export const products: Product[] = [
     ],
   },
   {
-    slug: "meti",
+    // Neutral slug: the app's final name isn't chosen yet. When it is, add
+    // /products/<name>/ and 301 /products/goals-app/ to it.
+    slug: "goals-app",
     section: "apps",
     status: "soon",
     cover: "/meti-cover.webp",
-    title: same("Meti"),
+    title: { en: "Goals & habits app (working title)", es: "App de objetivos y hábitos (nombre provisional)" },
     summary: {
-      en: "A goals app where every goal has a deadline and Meti, a small neon mascot, keeps you honest. Your goals count down on home-screen and Lock Screen widgets, and completing one triggers a celebration that scales with how long you worked for it, with no random rewards. Everything stays on your phone: no account, no network, no analytics.",
-      es: "Una app de objetivos en la que cada objetivo tiene fecha límite y Meti, una pequeña mascota de neón, se asegura de que no se te olvide. Tus objetivos cuentan los días en widgets de la pantalla de inicio y de bloqueo, y al alcanzar uno llega una celebración que crece con el tiempo que le has dedicado, sin premios al azar. Todo se queda en tu móvil: sin cuenta, sin red y sin analítica.",
+      en: "A goals and habits app with a small neon mascot. Goals have a deadline and count down on home-screen widgets (iOS and Android) and on the iPhone Lock Screen; habits repeat and never expire. Completing a goal triggers a celebration that scales with how long you worked for it, with no random rewards. The free version works with no account and no internet connection.",
+      es: "Una app de objetivos y hábitos con una pequeña mascota de neón. Los objetivos tienen fecha límite y cuentan los días en widgets de la pantalla de inicio (iOS y Android) y en la pantalla de bloqueo del iPhone; los hábitos se repiten y no caducan. Al alcanzar un objetivo llega una celebración que crece con el tiempo que le has dedicado, sin premios al azar. La versión gratuita funciona sin cuenta y sin conexión a internet.",
     },
-    statusText: { en: "Coming soon · iOS & Android", es: "Próximamente · iOS y Android" },
+    statusText: { en: "In development · not yet available", es: "En desarrollo · aún no disponible" },
     body: {
       en: [
-        "A goals app where every goal has a deadline and Meti, a small neon mascot, keeps you honest. Your goals count down on home-screen and Lock Screen widgets, and completing one triggers a celebration that scales with how long you worked for it, with no random rewards.",
-        "Meti is in development for iOS and Android. It is not available to download yet.",
+        "A goals and habits app with a small neon mascot that keeps you honest. Goals have a deadline and count down on home-screen widgets (iOS and Android) and on the iPhone Lock Screen. Habits repeat and never expire. Completing a goal triggers a celebration that scales with how long you worked for it, with no random rewards.",
+        "The app is in development for iOS and Android and is not available yet. Its final name hasn't been chosen. Privacy policy coming before launch.",
       ],
       es: [
-        "Una app de objetivos en la que cada objetivo tiene fecha límite y Meti, una pequeña mascota de neón, se asegura de que no se te olvide. Tus objetivos cuentan los días en widgets de la pantalla de inicio y de bloqueo, y al alcanzar uno llega una celebración que crece con el tiempo que le has dedicado, sin premios al azar.",
-        "Meti está en desarrollo para iOS y Android. Todavía no se puede descargar.",
+        "Una app de objetivos y hábitos con una pequeña mascota de neón que se asegura de que no se te olviden. Los objetivos tienen fecha límite y cuentan los días en widgets de la pantalla de inicio (iOS y Android) y en la pantalla de bloqueo del iPhone. Los hábitos se repiten y no caducan. Al alcanzar un objetivo llega una celebración que crece con el tiempo que le has dedicado, sin premios al azar.",
+        "La app está en desarrollo para iOS y Android y todavía no está disponible. Aún no tiene nombre definitivo. La política de privacidad se publicará antes del lanzamiento.",
       ],
     },
     highlights: {
@@ -101,7 +103,9 @@ export const products: Product[] = [
         {
           heading: "Privacy by design",
           items: [
-            "Everything stays on your phone: no account, no network and no analytics.",
+            "The free version works with no account and no internet connection: your goals stay on your phone.",
+            "Pro is an optional subscription: it uses a connection and an account, and, only if you turn it on, the AI assistant sends your goals, habits and notes to our AI provider (Anthropic) to answer you.",
+            "No analytics, no ads.",
             "Widgets are given only the data they need.",
             "On the Lock Screen, goal titles are hidden by default.",
             "Tapping a widget opens the app through validated links that can only navigate, never change anything.",
@@ -111,7 +115,7 @@ export const products: Product[] = [
         {
           heading: "On both platforms",
           items: [
-            "Native widgets on iOS and Android.",
+            "Home-screen widgets on iOS and Android, and Lock Screen widgets on iPhone.",
             "Works with VoiceOver and TalkBack, Dynamic Type and reduced motion.",
             "The mascot and its celebrations are drawn in code.",
           ],
@@ -121,7 +125,9 @@ export const products: Product[] = [
         {
           heading: "Privacidad desde el diseño",
           items: [
-            "Todo se queda en tu móvil: sin cuenta, sin red y sin analítica.",
+            "La versión gratuita funciona sin cuenta y sin conexión a internet: tus objetivos se quedan en tu móvil.",
+            "Pro es una suscripción opcional: usa conexión y una cuenta y, solo si lo activas, el asistente de IA envía tus objetivos, hábitos y notas a nuestro proveedor de IA (Anthropic) para responderte.",
+            "Sin analítica y sin anuncios.",
             "Los widgets reciben solo los datos que necesitan.",
             "En la pantalla de bloqueo, los títulos de los objetivos están ocultos por defecto.",
             "Al tocar un widget, la app se abre mediante enlaces validados que solo pueden navegar, nunca cambiar nada.",
@@ -131,7 +137,7 @@ export const products: Product[] = [
         {
           heading: "En las dos plataformas",
           items: [
-            "Widgets nativos en iOS y Android.",
+            "Widgets en la pantalla de inicio en iOS y Android, y en la pantalla de bloqueo del iPhone.",
             "Funciona con VoiceOver y TalkBack, texto dinámico y movimiento reducido.",
             "La mascota y sus celebraciones están dibujadas con código.",
           ],

@@ -10,8 +10,8 @@
 # Projects -> Products (English)
 /projects /products/ 301
 /projects/ /products/ 301
-/projects/meti /products/meti/ 301
-/projects/meti/ /products/meti/ 301
+/projects/meti /products/goals-app/ 301
+/projects/meti/ /products/goals-app/ 301
 /projects/yongchivo-tools /products/yongchivo-tools/ 301
 /projects/yongchivo-tools/ /products/yongchivo-tools/ 301
 /projects/file-converter /products/file-converter/ 301
@@ -36,8 +36,8 @@
 # Projects -> Products (Spanish)
 /es/projects /es/products/ 301
 /es/projects/ /es/products/ 301
-/es/projects/meti /es/products/meti/ 301
-/es/projects/meti/ /es/products/meti/ 301
+/es/projects/meti /es/products/goals-app/ 301
+/es/projects/meti/ /es/products/goals-app/ 301
 /es/projects/yongchivo-tools /es/products/yongchivo-tools/ 301
 /es/projects/yongchivo-tools/ /es/products/yongchivo-tools/ 301
 /es/projects/file-converter /es/products/file-converter/ 301
