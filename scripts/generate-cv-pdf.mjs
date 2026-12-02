@@ -2,8 +2,8 @@
 //
 //   npm run cv:pdf
 //
-// Run this after editing src/data/cv.ts — the same data drives the /cv page, so
-// the PDF is regenerated rather than hand-maintained.
+// Run this after editing src/data/cv.ts, so the PDF is regenerated rather than
+// hand-maintained.
 //
 // Design notes: the site itself is dark (#0b0a14 with a magenta/purple/cyan
 // gradient), which is wrong for a document people print and for ATS parsers, so
@@ -295,7 +295,6 @@ async function build() {
   });
   y -= 8;
 
-  // Same order as the web page (src/components/cv/CvSections.astro).
   const sections = [
     ["Experience", experience],
     ["Projects", projects],

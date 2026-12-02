@@ -13,18 +13,14 @@ const {
   // Kept under its old name so existing pages keep working: false hides the
   // site navigation (the 404 page).
   includeSidebar = true,
-  // The section to highlight in the top bar ("tools", "projects", "cv", "blog").
-  // "home" means the home page, which has no top bar: the bubble is the nav.
+  // The section to highlight in the top bar ("tools", "projects", "blog", "about").
   sideBarActiveItemID,
   ogType,
   lang = "en",
-  // { en: "/cv", es: "/es/cv" } -> hreflang links. Pages that already emit their
-  // own (tools, convert, analytics) simply don't pass it.
+  // { en: "/about/", es: "/es/about/" } -> hreflang links. Pages that already emit
+  // their own (tools, convert, analytics) simply don't pass it.
   alternates,
 } = Astro.props;
-
-const isHome = sideBarActiveItemID === "home";
-const showTopBar = includeSidebar && !isHome;
 ---
 
 <!doctype html>
@@ -44,12 +40,12 @@ const showTopBar = includeSidebar && !isHome;
     {TRANSITION_API && <ViewTransitions />}
   </head>
   <body class="bg-base-100 min-h-screen flex flex-col">
-    {showTopBar && <TopBar lang={lang} active={sideBarActiveItemID} />}
+    {includeSidebar && <TopBar lang={lang} active={sideBarActiveItemID} />}
     <div class="grow md:flex md:justify-center">
       <main class="p-6 pt-10 w-full lg:max-w-[900px] max-w-[100vw]">
         <slot />
       </main>
     </div>
-    <Footer lang={lang} brandOnly={isHome} />
+    <Footer lang={lang} />
   </body>
 </html>

@@ -11,9 +11,8 @@ export const ui = {
     nav: {
       tools: "Tools",
       projects: "Projects",
-      games: "Games",
-      who: "Who am I?",
       blog: "Blog",
+      about: "About",
     },
     navLabel: "Main",
     menu: "Menu",
@@ -22,15 +21,15 @@ export const ui = {
     switchShort: "ES",
     builtWith: "Built with",
     contact: "Contact",
+    aboutUs: "About us",
     socials: "Social links",
   },
   es: {
     nav: {
       tools: "Herramientas",
       projects: "Proyectos",
-      games: "Juegos",
-      who: "¿Quién soy?",
       blog: "Blog (EN)",
+      about: "Nosotros",
     },
     navLabel: "Principal",
     menu: "Menú",
@@ -39,18 +38,19 @@ export const ui = {
     switchShort: "EN",
     builtWith: "Hecho con",
     contact: "Contacto",
+    aboutUs: "Sobre nosotros",
     socials: "Redes sociales",
   },
 } as const;
 
-/** Prefixes a path for the given language: localize("/cv", "es") -> "/es/cv". */
+/** Prefixes a path for the given language: localize("/about/", "es") -> "/es/about/". */
 export function localize(path: string, lang: SiteLang): string {
   if (lang === "en") return path;
   return path === "/" ? "/es/" : `/es${path}`;
 }
 
 // Paths (without the /es prefix) that exist in BOTH languages.
-const BILINGUAL = /^\/(?:|projects(?:\/[a-z0-9-]+)?|cv|tools|convert(?:\/.*)?|analytics(?:\/.*)?|games(?:\/[a-z-]+)?)\/?$/;
+const BILINGUAL = /^\/(?:|projects(?:\/[a-z0-9-]+)?|about|tools|convert(?:\/.*)?|analytics(?:\/.*)?|games(?:\/[a-z-]+)?)\/?$/;
 
 /**
  * The same page in the other language, or that language's home page when the

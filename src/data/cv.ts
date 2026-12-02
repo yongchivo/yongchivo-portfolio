@@ -1,8 +1,9 @@
 // CV content, in one place.
 //
-// Single source of truth: consumed by BOTH the CV page (src/pages/cv.astro) and
-// the PDF generator (scripts/generate-cv-pdf.mjs), so the web and PDF versions
-// can never drift. After editing anything here, regenerate the PDF:
+// Source for the PDF generator (scripts/generate-cv-pdf.mjs). The web CV page
+// was replaced by the company /about/ page; public/cv/john-cv.pdf is still
+// served by direct URL (unlinked, noindex). After editing anything here,
+// regenerate the PDF:
 //
 //   npm run cv:pdf
 //
