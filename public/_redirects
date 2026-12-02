@@ -1,0 +1,6 @@
+# Real HTTP 301s on Cloudflare Pages (mirrors `redirects` in astro.config.mjs).
+# Exact paths only: /cv/john-cv.pdf must stay reachable.
+/cv /about/ 301
+/cv/ /about/ 301
+/es/cv /es/about/ 301
+/es/cv/ /es/about/ 301

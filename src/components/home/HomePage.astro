@@ -1,40 +1,160 @@
 ---
-// The home page, in both languages: just the brand and the bubble. Everything
-// about me (name, story, CV) lives behind the "Who am I?" bubble.
+// The company home page, in both languages: who Yongchivo Ltd is, its products
+// and how to get in touch. Company facts come from src/config.ts.
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import BubbleHero from "./BubbleHero.astro";
-import type { SiteLang } from "../../i18n/site";
+import { Image } from "astro:assets";
+import phvImage from "../../../public/phv-prep-uk.webp";
+import { COMPANY, PHV_PREP_UK } from "../../config";
+import { localize, type SiteLang } from "../../i18n/site";
 
 interface Props {
   lang: SiteLang;
 }
 
 const { lang } = Astro.props;
-const es = lang === "es";
+
+const t = {
+  en: {
+    title: `${COMPANY.displayName} | Independent UK app studio`,
+    description: undefined, // SITE_DESCRIPTION
+    lead: "An independent UK studio publishing focused mobile apps for iOS and Android.",
+    intro:
+      "Our first app, PHV Prep UK, helps private hire drivers prepare for their licensing exam. It is available on the App Store and Google Play.",
+    products: "Products",
+    phvText:
+      "Exam preparation for West Midlands private hire (“taxi badge”) licensing tests: practice questions, timed mock exams and an AI tutor.",
+    appStore: "Download on the App Store",
+    googlePlay: "Get it on Google Play",
+    phvLinks: [
+      { label: "Guides and app details", href: "/phv-prep-uk/" },
+      { label: "Support", href: "/phv-prep-uk/support/" },
+      { label: "Privacy Policy", href: "/phv-prep-uk/privacy/" },
+      { label: "Terms of Use", href: "/phv-prep-uk/terms/" },
+    ],
+    phvLinksNote: "",
+    disclaimer:
+      "PHV Prep UK is an independent study aid. It is not affiliated with, authorised by, or endorsed by any council or licensing authority.",
+    more: "More apps are in development.",
+    contact: "Contact",
+    general: "General enquiries:",
+    help: "Help with PHV Prep UK:",
+    helpLink: "support page",
+    company: "More about the company:",
+    aboutLink: "About us",
+  },
+  es: {
+    title: `${COMPANY.displayName} | Estudio independiente de apps del Reino Unido`,
+    description:
+      "Yongchivo Ltd es un estudio independiente del Reino Unido que publica apps móviles con un propósito claro. Nuestra primera app, PHV Prep UK, está en App Store y Google Play.",
+    lead: "Un estudio independiente del Reino Unido que publica apps móviles con un propósito claro, para iOS y Android.",
+    intro:
+      "Nuestra primera app, PHV Prep UK, ayuda a los conductores de private hire a preparar su examen de licencia. Está disponible en App Store y Google Play.",
+    products: "Productos",
+    phvText:
+      "Preparación para los exámenes de licencia de private hire («taxi badge») de West Midlands: preguntas de práctica, simulacros cronometrados y un tutor de IA.",
+    appStore: "Descargar en App Store",
+    googlePlay: "Disponible en Google Play",
+    phvLinks: [
+      { label: "Guías y detalles de la app", href: "/phv-prep-uk/" },
+      { label: "Soporte", href: "/phv-prep-uk/support/" },
+      { label: "Política de privacidad", href: "/phv-prep-uk/privacy/" },
+      { label: "Condiciones de uso", href: "/phv-prep-uk/terms/" },
+    ],
+    phvLinksNote: "Estas páginas están en inglés.",
+    disclaimer:
+      "PHV Prep UK es una ayuda de estudio independiente. No está afiliada a ningún ayuntamiento ni autoridad de licencias, ni cuenta con su autorización o respaldo.",
+    more: "Hay más apps en desarrollo.",
+    contact: "Contacto",
+    general: "Consultas generales:",
+    help: "Ayuda con PHV Prep UK:",
+    helpLink: "página de soporte (en inglés)",
+    company: "Más sobre la empresa:",
+    aboutLink: "Sobre nosotros",
+  },
+}[lang];
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: COMPANY.displayName,
+  legalName: COMPANY.legalName,
+  url: Astro.site,
+  logo: new URL("/web-app-manifest-512x512.png", Astro.site),
+  email: COMPANY.email,
+  identifier: {
+    "@type": "PropertyValue",
+    propertyID: "Companies House company number",
+    value: COMPANY.number,
+  },
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: COMPANY.office.street,
+    addressLocality: COMPANY.office.town,
+    postalCode: COMPANY.office.postcode,
+    addressCountry: "GB",
+  },
+};
 ---
 
-<BaseLayout
-  title={es ? "Yongchivo | Ciberseguridad / Portfolio personal" : undefined}
-  description={es
-    ? "Estudiante de Ciberseguridad en la University of Worcester. Proyectos, herramientas gratuitas y lo que voy aprendiendo por el camino."
-    : undefined}
-  lang={lang}
-  sideBarActiveItemID="home"
-  alternates={{ en: "/", es: "/es/" }}
->
-  <div class="min-h-[calc(100vh-14rem)] flex flex-col justify-center">
-    <h1 class="brand-title text-center font-bold tracking-[0.2em] text-4xl sm:text-5xl mb-10 md:mb-0 bg-gradient-to-r from-brand-magenta via-brand-purple to-brand-cyan bg-clip-text text-transparent">
-      YONGCHIVO
-    </h1>
+<BaseLayout title={t.title} description={t.description} lang={lang} alternates={{ en: "/", es: "/es/" }}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(organization)} />
 
-    <BubbleHero lang={lang} />
+  <div class="max-w-[750px] mx-auto">
+    <section class="pt-4 pb-12">
+      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight">{COMPANY.displayName}</h1>
+      <p class="text-xl sm:text-2xl mt-4 leading-snug">{t.lead}</p>
+      <p class="mt-4 opacity-80 leading-relaxed">{t.intro}</p>
+    </section>
+
+    <section id="products" class="pb-12">
+      <h2 class="text-2xl font-bold mb-4">{t.products}</h2>
+      <article class="bg-base-200 border border-base-300 rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row gap-5">
+          <Image
+            src={phvImage}
+            width={480}
+            height={270}
+            format="webp"
+            alt=""
+            loading="eager"
+            class="w-full sm:w-48 sm:h-fit shrink-0 rounded-lg"
+          />
+          <div>
+            <h3 class="text-xl font-bold">PHV Prep UK</h3>
+            <p class="mt-2 opacity-90 leading-relaxed">{t.phvText}</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3 mt-5">
+          <a class="btn btn-primary" href={PHV_PREP_UK.appStore} target="_blank" rel="noopener">{t.appStore}</a>
+          <a class="btn btn-primary" href={PHV_PREP_UK.googlePlay} target="_blank" rel="noopener">{t.googlePlay}</a>
+        </div>
+        <ul class="flex flex-wrap gap-x-5 gap-y-2 mt-5">
+          {
+            t.phvLinks.map((link) => (
+              <li>
+                <a class="link link-hover text-accent" href={link.href} hreflang="en">{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+        {t.phvLinksNote && <p class="text-sm opacity-70 mt-2">{t.phvLinksNote}</p>}
+        <p class="text-sm opacity-70 mt-4">{t.disclaimer}</p>
+      </article>
+      <p class="mt-4 opacity-80">{t.more}</p>
+    </section>
+
+    <section id="contact" class="pb-4">
+      <h2 class="text-2xl font-bold mb-4">{t.contact}</h2>
+      <p class="text-lg">
+        {t.general}
+        <a class="link text-accent font-semibold" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+      </p>
+      <p class="mt-2 opacity-80">
+        {t.help} <a class="link" href="/phv-prep-uk/support/" hreflang="en">{t.helpLink}</a>
+      </p>
+      <p class="mt-2 opacity-80">
+        {t.company} <a class="link" href={localize("/about/", lang)}>{t.aboutLink}</a>
+      </p>
+    </section>
   </div>
 </BaseLayout>
-
-<style>
-  /* letter-spacing adds trailing space after the last letter; pull it back so
-     the word sits optically centred over the bubble. */
-  .brand-title {
-    margin-right: -0.2em;
-  }
-</style>

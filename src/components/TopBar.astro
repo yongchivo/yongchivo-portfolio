@@ -1,18 +1,16 @@
 ---
-// Site navigation (replaces the old sidebar). Shown on every page except the
-// home page, where the bubble is the navigation.
+// Site navigation, shown on every page except the 404.
 //
-// - The Y mini-bubble shares view-transition-name "brand-logo" with the home
-//   bubble, so the Y morphs between them when navigating.
-// - The current section is lit in its home-bubble colour: Tools cyan,
-//   Projects magenta, Who am I? purple.
+// - The current section is lit in its own colour: Tools cyan, Projects magenta,
+//   About purple.
+// - Games are deliberately not listed here; /games/ stays live and in the sitemap.
 // - Below 768px the links fold into a menu button.
 import YMark from "./brand/YMark.astro";
 import { alternatePath, localize, ui, type SiteLang } from "../i18n/site";
 
 interface Props {
   lang?: SiteLang;
-  /** "tools" | "projects" | "games" | "cv" | "blog" — the section to highlight. */
+  /** "tools" | "projects" | "blog" | "about" — the section to highlight. */
   active?: string;
 }
 
@@ -23,9 +21,8 @@ const other = lang === "es" ? "en" : "es";
 const items = [
   { id: "tools", label: t.nav.tools, href: localize("/tools/", lang), tone: "cyan" },
   { id: "projects", label: t.nav.projects, href: localize("/projects", lang), tone: "magenta" },
-  { id: "games", label: t.nav.games, href: localize("/games/", lang), tone: "amber" },
-  { id: "cv", label: t.nav.who, href: localize("/cv", lang), tone: "purple" },
   { id: "blog", label: t.nav.blog, href: "/blog/", tone: "neutral" },
+  { id: "about", label: t.nav.about, href: localize("/about/", lang), tone: "purple" },
 ];
 ---
 
