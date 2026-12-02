@@ -2,7 +2,7 @@
 title: "PHV Prep UK Is Now on Android — Both Stores, One Mission"
 description: "PHV Prep UK is now live on Android and iOS — exam prep for the Wolverhampton PHV test, with 300+ questions, timed mock exams and an AI Tutor."
 pubDate: "Aug 27 2026"
-heroImage: "/post-phv-prep-uk-launch.webp"
+heroImage: "/post-phv-prep-uk.webp"
 tags: ["flutter", "firebase", "android", "mobile-development", "learning-in-public"]
 badge: "APP DEVELOPMENT"
 ---
