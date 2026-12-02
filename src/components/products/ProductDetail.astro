@@ -1,65 +1,65 @@
 ---
-// Generated detail page for a project in src/data/projects.ts
-// (/projects/<slug> and /es/projects/<slug>).
+// Generated detail page for a product in src/data/products.ts
+// (/products/<slug>/ and /es/products/<slug>/).
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import StatusPill from "./StatusPill.astro";
 import { Image } from "astro:assets";
-import { sectionInfo, type Project, type SiteLang } from "../../data/projects";
+import { COMPANY } from "../../config";
+import { sectionInfo, type Product, type SiteLang } from "../../data/products";
 
 interface Props {
-  project: Project;
+  product: Product;
   lang: SiteLang;
 }
 
-const { project, lang } = Astro.props;
+const { product, lang } = Astro.props;
 const es = lang === "es";
-const tone = sectionInfo[project.section].tone;
-const enPath = `/projects/${project.slug}`;
-const esPath = `/es/projects/${project.slug}`;
-const back = es ? "Volver a proyectos" : "Back to projects";
+const tone = sectionInfo[product.section].tone;
+const enPath = `/products/${product.slug}/`;
+const esPath = `/es/products/${product.slug}/`;
+const back = es ? "Volver a productos" : "Back to products";
 const newTab = es ? "(se abre en una pestaña nueva)" : "(opens in a new tab)";
 const links = [
-  ...(project.primary ? [{ ...project.primary, primary: true }] : []),
-  ...(project.secondary ?? []).map((l) => ({ ...l, primary: false })),
+  ...(product.actions ?? []).map((l, i) => ({ ...l, primary: i === 0 })),
+  ...(product.more ?? []).map((l) => ({ ...l, primary: false })),
 ];
 ---
 
 <BaseLayout
-  title={`${project.title[lang]} | Yongchivo`}
-  description={project.summary[lang]}
-  image={project.cover}
+  title={`${product.title[lang]} | ${COMPANY.displayName}`}
+  description={product.summary[lang]}
+  image={product.cover}
   lang={lang}
-  sideBarActiveItemID="projects"
+  sideBarActiveItemID="products"
   alternates={{ en: enPath, es: esPath }}
 >
   <article class={`detail tone-${tone}`}>
-    <a href={es ? "/es/projects" : "/projects"} class="back">&larr; {back}</a>
+    <a href={es ? "/es/products/" : "/products/"} class="back">&larr; {back}</a>
 
     <div class="hero-img">
       <Image
-        src={project.cover}
+        src={product.cover}
         width={1500}
         height={844}
         format="webp"
         alt=""
-        style={`view-transition-name: project-${project.slug}`}
+        style={`view-transition-name: project-${product.slug}`}
       />
     </div>
 
     <header class="head">
       <div class="title-row">
-        <h1 class="title">{project.title[lang]}</h1>
-        <StatusPill status={project.status} lang={lang} text={project.statusText?.[lang]} />
+        <h1 class="title">{product.title[lang]}</h1>
+        <StatusPill status={product.status} lang={lang} text={product.statusText?.[lang]} />
       </div>
-      {project.meta && <p class="meta">{project.meta[lang]}</p>}
     </header>
 
     <div class="body">
-      {project.body?.[lang].map((paragraph) => <p>{paragraph}</p>)}
+      {product.body?.[lang].map((paragraph) => <p>{paragraph}</p>)}
     </div>
 
     {
-      project.highlights?.[lang].map((block) => (
+      product.highlights?.[lang].map((block) => (
         <section class="block">
           <h2 class="block-title">
             <span class="dot" aria-hidden="true" />
@@ -162,12 +162,6 @@ const links = [
     font-weight: 700;
     line-height: 1.2;
     margin: 0;
-  }
-
-  .meta {
-    margin: 0.5rem 0 0;
-    font-size: 0.875rem;
-    opacity: 0.6;
   }
 
   .body p {

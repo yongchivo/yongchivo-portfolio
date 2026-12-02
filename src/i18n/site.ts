@@ -10,7 +10,7 @@ export const ui = {
   en: {
     nav: {
       tools: "Tools",
-      projects: "Projects",
+      products: "Products",
       blog: "Blog",
       about: "About",
     },
@@ -27,7 +27,7 @@ export const ui = {
   es: {
     nav: {
       tools: "Herramientas",
-      projects: "Proyectos",
+      products: "Productos",
       blog: "Blog (EN)",
       about: "Nosotros",
     },
@@ -50,7 +50,7 @@ export function localize(path: string, lang: SiteLang): string {
 }
 
 // Paths (without the /es prefix) that exist in BOTH languages.
-const BILINGUAL = /^\/(?:|projects(?:\/[a-z0-9-]+)?|about|tools|convert(?:\/.*)?|analytics(?:\/.*)?|games(?:\/[a-z-]+)?)\/?$/;
+const BILINGUAL = /^\/(?:|products(?:\/[a-z0-9-]+)?|about|tools|convert(?:\/.*)?|analytics(?:\/.*)?|games(?:\/[a-z-]+)?)\/?$/;
 
 /**
  * The same page in the other language, or that language's home page when the
