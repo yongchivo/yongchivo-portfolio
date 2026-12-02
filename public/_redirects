@@ -1,6 +1,80 @@
-# Real HTTP 301s on Cloudflare Pages (mirrors `redirects` in astro.config.mjs).
-# Exact paths only: /cv/john-cv.pdf must stay reachable.
+# Real HTTP 301s on Cloudflare Pages. Mirrors `redirects` in astro.config.mjs:
+# every rule appears with and without the trailing slash. Exact paths only.
+
+# CV -> About us. /cv/john-cv.pdf must stay reachable, so no wildcard here.
 /cv /about/ 301
 /cv/ /about/ 301
 /es/cv /es/about/ 301
 /es/cv/ /es/about/ 301
+
+# Projects -> Products (English)
+/projects /products/ 301
+/projects/ /products/ 301
+/projects/meti /products/meti/ 301
+/projects/meti/ /products/meti/ 301
+/projects/yongchivo-tools /products/yongchivo-tools/ 301
+/projects/yongchivo-tools/ /products/yongchivo-tools/ 301
+/projects/file-converter /products/file-converter/ 301
+/projects/file-converter/ /products/file-converter/ 301
+/projects/analytics-dashboard /products/analytics-dashboard/ 301
+/projects/analytics-dashboard/ /products/analytics-dashboard/ 301
+/projects/phv-prep-uk /phv-prep-uk/ 301
+/projects/phv-prep-uk/ /phv-prep-uk/ 301
+/projects/uno /products/ 301
+/projects/uno/ /products/ 301
+/projects/yongchivo-games /products/ 301
+/projects/yongchivo-games/ /products/ 301
+/projects/portfolio /products/ 301
+/projects/portfolio/ /products/ 301
+/projects/mylocation /products/ 301
+/projects/mylocation/ /products/ 301
+/projects/blackdoghunter /products/ 301
+/projects/blackdoghunter/ /products/ 301
+/projects/kiosk-os /products/ 301
+/projects/kiosk-os/ /products/ 301
+
+# Projects -> Products (Spanish)
+/es/projects /es/products/ 301
+/es/projects/ /es/products/ 301
+/es/projects/meti /es/products/meti/ 301
+/es/projects/meti/ /es/products/meti/ 301
+/es/projects/yongchivo-tools /es/products/yongchivo-tools/ 301
+/es/projects/yongchivo-tools/ /es/products/yongchivo-tools/ 301
+/es/projects/file-converter /es/products/file-converter/ 301
+/es/projects/file-converter/ /es/products/file-converter/ 301
+/es/projects/analytics-dashboard /es/products/analytics-dashboard/ 301
+/es/projects/analytics-dashboard/ /es/products/analytics-dashboard/ 301
+/es/projects/phv-prep-uk /phv-prep-uk/ 301
+/es/projects/phv-prep-uk/ /phv-prep-uk/ 301
+/es/projects/uno /es/products/ 301
+/es/projects/uno/ /es/products/ 301
+/es/projects/yongchivo-games /es/products/ 301
+/es/projects/yongchivo-games/ /es/products/ 301
+/es/projects/portfolio /es/products/ 301
+/es/projects/portfolio/ /es/products/ 301
+/es/projects/mylocation /es/products/ 301
+/es/projects/mylocation/ /es/products/ 301
+/es/projects/blackdoghunter /es/products/ 301
+/es/projects/blackdoghunter/ /es/products/ 301
+/es/projects/kiosk-os /es/products/ 301
+/es/projects/kiosk-os/ /es/products/ 301
+
+# Posts removed from the company blog
+/blog/phv-prep-uk-is-live /blog/ 301
+/blog/phv-prep-uk-is-live/ /blog/ 301
+/blog/emplyee-management-mobile-application-for-retail /blog/ 301
+/blog/emplyee-management-mobile-application-for-retail/ /blog/ 301
+
+# Tag pages that only those posts filled
+/blog/tag/knowledge /blog/ 301
+/blog/tag/knowledge/ /blog/ 301
+/blog/tag/drivers /blog/ 301
+/blog/tag/drivers/ /blog/ 301
+/blog/tag/exams /blog/ 301
+/blog/tag/exams/ /blog/ 301
+/blog/tag/licensing /blog/ 301
+/blog/tag/licensing/ /blog/ 301
+/blog/tag/training /blog/ 301
+/blog/tag/training/ /blog/ 301
+/blog/tag/authentication /blog/ 301
+/blog/tag/authentication/ /blog/ 301

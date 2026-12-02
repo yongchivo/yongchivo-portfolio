@@ -1,8 +1,9 @@
 ---
 // Site navigation, shown on every page except the 404.
 //
-// - The current section is lit in its own colour: Tools cyan, Projects magenta,
+// - The current section is lit in its own colour: Tools cyan, Products magenta,
 //   About purple.
+// - The PHV Prep UK hub still passes the old id "projects"; it lights Products.
 // - Games are deliberately not listed here; /games/ stays live and in the sitemap.
 // - Below 768px the links fold into a menu button.
 import YMark from "./brand/YMark.astro";
@@ -10,17 +11,18 @@ import { alternatePath, localize, ui, type SiteLang } from "../i18n/site";
 
 interface Props {
   lang?: SiteLang;
-  /** "tools" | "projects" | "blog" | "about" — the section to highlight. */
+  /** "tools" | "products" | "blog" | "about" — the section to highlight. */
   active?: string;
 }
 
-const { lang = "en", active } = Astro.props;
+const { lang = "en" } = Astro.props;
+const active = Astro.props.active === "projects" ? "products" : Astro.props.active;
 const t = ui[lang];
 const other = lang === "es" ? "en" : "es";
 
 const items = [
   { id: "tools", label: t.nav.tools, href: localize("/tools/", lang), tone: "cyan" },
-  { id: "projects", label: t.nav.projects, href: localize("/projects", lang), tone: "magenta" },
+  { id: "products", label: t.nav.products, href: localize("/products/", lang), tone: "magenta" },
   { id: "blog", label: t.nav.blog, href: "/blog/", tone: "neutral" },
   { id: "about", label: t.nav.about, href: localize("/about/", lang), tone: "purple" },
 ];

@@ -9,7 +9,7 @@ badge: "APP DEVELOPMENT"
 
 Most goal apps want an account, a sync server and permission to send you notifications. I wanted the opposite: a goals app where everything stays on the phone.
 
-**[Meti](/projects/meti/)** is that app. Every goal has a deadline, and the countdown lives where you can't ignore it: on your home screen and Lock Screen. When you reach a goal, Meti, a small neon mascot drawn entirely in code, celebrates with you. The bigger the effort, the bigger the celebration, and the rewards are never random.
+**[Meti](/products/meti/)** is that app. Every goal has a deadline, and the countdown lives where you can't ignore it: on your home screen and Lock Screen. When you reach a goal, Meti, a small neon mascot drawn entirely in code, celebrates with you. The bigger the effort, the bigger the celebration, and the rewards are never random.
 
 Building it taught me more about security than I expected. A widget is a second program reading your data, so I gave it only the minimum it needs and moved everything else out of its reach, migrating my own real data with checksums and a way back. The Lock Screen can be seen by anyone, so titles are hidden there by default. Tapping a widget opens the app through links that are validated and can only navigate, never change anything. And no log ever contains what you write.
 
